@@ -6,7 +6,7 @@ export default function Controls() {
       enableZoom={false}
       enablePan={false}
       autoRotate
-      autoRotateSpeed={0.15}
+      autoRotateSpeed={0.25}
     />
   );
 }

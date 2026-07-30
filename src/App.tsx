@@ -1,9 +1,18 @@
 import UniverseScene from "./scenes/UniverseScene";
+import Hero from "./components/hero/Hero";
 
 export default function App() {
+
   return (
-    <main className="w-screen h-screen overflow-hidden">
+
+    <>
+
       <UniverseScene />
-    </main>
+
+      <Hero />
+
+    </>
+
   );
+
 }

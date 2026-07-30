@@ -4,8 +4,8 @@ export default function Camera() {
   return (
     <PerspectiveCamera
       makeDefault
-      position={[0, 0, 12]}
-      fov={55}
+      position={[0, 0, 25]}
+      fov={50}
     />
   );
 }

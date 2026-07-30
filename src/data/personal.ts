@@ -1,4 +1,4 @@
-import { PersonalInfo } from "../types/portfolio";
+import type { PersonalInfo } from "../types/portfolio";
 
 export const personal: PersonalInfo = {
   name: "Mohd Azeem Khan",

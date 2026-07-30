@@ -1,4 +1,4 @@
-import { Skill } from "../types/portfolio";
+import type { Skill } from "../types/portfolio";
 
 export const skills: Skill[] = [
   {
