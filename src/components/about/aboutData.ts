@@ -9,15 +9,15 @@ export const about = {
 
   stats: [
     {
-      value: "6.4",
+      value: "7",
       label: "CGPA",
     },
     {
-      value: "10+",
+      value: "4+",
       label: "Projects",
     },
     {
-      value: "5+",
+      value: "4+",
       label: "Certificates",
     },
     {

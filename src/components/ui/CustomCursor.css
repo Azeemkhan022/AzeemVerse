@@ -1,0 +1,48 @@
+body{
+cursor:none;
+}
+
+.custom-cursor{
+
+position:fixed;
+
+width:18px;
+
+height:18px;
+
+border-radius:50%;
+
+pointer-events:none;
+
+transform:translate(-50%,-50%);
+
+background:#00E5FF;
+
+box-shadow:
+0 0 12px #00E5FF,
+0 0 24px #00E5FF,
+0 0 40px #8B5CF6;
+
+transition:
+transform .18s ease,
+width .2s ease,
+height .2s ease,
+background .2s ease;
+
+z-index:99999;
+
+}
+
+.custom-cursor.hover{
+
+width:40px;
+
+height:40px;
+
+background:rgba(0,229,255,.25);
+
+border:2px solid #00E5FF;
+
+backdrop-filter:blur(4px);
+
+}

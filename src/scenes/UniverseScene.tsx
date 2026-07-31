@@ -15,10 +15,9 @@ function Universe() {
   const group = useRef<THREE.Group>(null!);
 
   useFrame((_, delta) => {
-    if (!group.current) return;
-
-    // Slow rotation of the entire universe
-    group.current.rotation.y += delta * 0.01;
+    if (group.current) {
+      group.current.rotation.y += delta * 0.01;
+    }
   });
 
   return (
@@ -33,33 +32,28 @@ function Universe() {
 
 export default function UniverseScene() {
   return (
-    <Canvas
-      shadows
-      camera={{
-        position: [0, 0, 25],
-        fov: 50,
-      }}
-      gl={{
-        antialias: true,
-      }}
-    >
-      {/* Space Background */}
-      <color attach="background" args={["#050816"]} />
+    <div className="universe">
+      <Canvas
+        camera={{
+          position: [0, 0, 25],
+          fov: 50,
+        }}
+        gl={{
+          antialias: true,
+        }}
+      >
+        <color attach="background" args={["#050816"]} />
 
-      {/* Camera */}
-      <Camera />
+        <Camera />
 
-      {/* Lights */}
-      <Lights />
+        <Lights />
 
-      {/* Universe */}
-      <Universe />
+        <Universe />
 
-      {/* Post Processing */}
-      <Effects />
+        <Effects />
 
-      {/* Mouse Controls */}
-      <Controls />
-    </Canvas>
+        <Controls />
+      </Canvas>
+    </div>
   );
 }

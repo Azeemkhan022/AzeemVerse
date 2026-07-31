@@ -25,6 +25,7 @@ export default function Hero() {
 
   return (
     <section
+      id="hero"
       className="hero"
       onMouseMove={handleMouseMove}
     >
@@ -77,13 +78,14 @@ export default function Hero() {
           <div className="tech-stack">
             <span>Java</span>
             <span>React</span>
-            <span>DSA</span>
+            <span>TypeScript</span>
             <span>Firebase</span>
+            <span>DSA</span>
           </div>
 
           <div className="buttons">
             <a
-              href={personal.resume}
+              href="/resume.pdf"
               target="_blank"
               rel="noreferrer"
             >

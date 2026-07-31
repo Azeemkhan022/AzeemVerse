@@ -1,14 +1,21 @@
-.hero {
-  position: absolute;
-  inset: 0;
-  z-index: 10;
+.hero{
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
+position:relative;
 
-  padding: 40px;
+min-height:100vh;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+padding:40px;
+
+z-index:2;
+
 }
+
 
 .hero-container {
   width: min(1200px, 100%);

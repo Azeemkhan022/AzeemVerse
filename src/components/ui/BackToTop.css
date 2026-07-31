@@ -1,0 +1,61 @@
+.back-to-top {
+
+  position: fixed;
+
+  right: 30px;
+
+  bottom: 30px;
+
+  width: 55px;
+
+  height: 55px;
+
+  border: none;
+
+  border-radius: 50%;
+
+  background: linear-gradient(135deg,#00E5FF,#8B5CF6);
+
+  color: white;
+
+  font-size: 20px;
+
+  cursor: pointer;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  box-shadow: 0 0 20px rgba(0,229,255,.4);
+
+  opacity: 0;
+
+  visibility: hidden;
+
+  transform: translateY(20px);
+
+  transition: all .3s ease;
+
+  z-index: 9999;
+
+}
+
+.back-to-top.show {
+
+  opacity: 1;
+
+  visibility: visible;
+
+  transform: translateY(0);
+
+}
+
+.back-to-top:hover {
+
+  transform: translateY(-5px) scale(1.08);
+
+  box-shadow: 0 0 30px rgba(0,229,255,.7);
+
+}

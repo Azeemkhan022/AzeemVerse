@@ -1,103 +1,132 @@
-import type { Skill } from "../types/portfolio";
+export interface Skill {
 
-export const skills: Skill[] = [
-  {
-    id: 1,
-    name: "Java",
-    category: "Language",
-    level: 90,
-    color: "#f89820",
-    planet: "Sun",
-    icon: "java",
-  },
+  id:number;
 
-  {
-    id: 2,
-    name: "C",
-    category: "Language",
-    level: 75,
-    color: "#00599C",
-    planet: "Mercury",
-    icon: "c",
-  },
+  title:string;
 
-  {
-    id: 3,
-    name: "HTML",
-    category: "Frontend",
-    level: 95,
-    color: "#E34F26",
-    planet: "Earth",
-    icon: "html",
-  },
+  icon:string;
 
-  {
-    id: 4,
-    name: "CSS",
-    category: "Frontend",
-    level: 90,
-    color: "#1572B6",
-    planet: "Neptune",
-    icon: "css",
-  },
+  level:string;
 
-  {
-    id: 5,
-    name: "JavaScript",
-    category: "Frontend",
-    level: 88,
-    color: "#F7DF1E",
-    planet: "Mars",
-    icon: "javascript",
-  },
+  technologies:string[];
 
-  {
-    id: 6,
-    name: "React",
-    category: "Frontend",
-    level: 85,
-    color: "#61DAFB",
-    planet: "Saturn",
-    icon: "react",
-  },
+  color:string;
 
-  {
-    id: 7,
-    name: "Node.js",
-    category: "Backend",
-    level: 70,
-    color: "#3C873A",
-    planet: "Jupiter",
-    icon: "nodejs",
-  },
+}
 
-  {
-    id: 8,
-    name: "Firebase",
-    category: "Cloud",
-    level: 80,
-    color: "#FFCA28",
-    planet: "Uranus",
-    icon: "firebase",
-  },
+export const skills:Skill[]=[
 
-  {
-    id: 9,
-    name: "SQL",
-    category: "Database",
-    level: 75,
-    color: "#00758F",
-    planet: "Venus",
-    icon: "mysql",
-  },
+{
+id:1,
 
-  {
-    id: 10,
-    name: "Git",
-    category: "Tool",
-    level: 85,
-    color: "#F05032",
-    planet: "Pluto",
-    icon: "git",
-  },
+title:"Java",
+
+icon:"☕",
+
+level:"Advanced",
+
+technologies:[
+"OOP",
+"Collections",
+"JDBC",
+"Multithreading"
+],
+
+color:"#F97316"
+},
+
+{
+id:2,
+
+title:"React",
+
+icon:"⚛️",
+
+level:"Advanced",
+
+technologies:[
+"Hooks",
+"Router",
+"Context API",
+"Vite"
+],
+
+color:"#38BDF8"
+},
+
+{
+id:3,
+
+title:"Firebase",
+
+icon:"🔥",
+
+level:"Intermediate",
+
+technologies:[
+"Firestore",
+"Authentication",
+"Hosting"
+],
+
+color:"#FACC15"
+},
+
+{
+id:4,
+
+title:"DSA",
+
+icon:"🧠",
+
+level:"Intermediate",
+
+technologies:[
+"Arrays",
+"Trees",
+"Graphs",
+"DP"
+],
+
+color:"#22C55E"
+},
+
+{
+id:5,
+
+title:"SQL",
+
+icon:"🗄️",
+
+level:"Intermediate",
+
+technologies:[
+"Joins",
+"Normalization",
+"Queries",
+"Procedures"
+],
+
+color:"#8B5CF6"
+},
+
+{
+id:6,
+
+title:"Git",
+
+icon:"🌍",
+
+level:"Intermediate",
+
+technologies:[
+"Git",
+"GitHub",
+"Branching",
+"Merge"
+],
+
+color:"#06B6D4"
+}
+
 ];
