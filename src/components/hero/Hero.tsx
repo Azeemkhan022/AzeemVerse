@@ -2,7 +2,6 @@ import "./Hero.css";
 import { motion } from "framer-motion";
 import { Typewriter } from "react-simple-typewriter";
 import { useState } from "react";
-import { FaGithub, FaLinkedin, FaDownload } from "react-icons/fa";
 
 import { personal } from "../../data/personal";
 import HeroAvatar from "./HeroAvatar";
@@ -46,7 +45,9 @@ export default function Hero() {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 1 }}
         >
-          <p className="hello">👋 Hello, I'm</p>
+          <p className="hello">
+            👋 Hello, I'm
+          </p>
 
           <h1 className="hero-name">
             {personal.name}
@@ -85,9 +86,9 @@ export default function Hero() {
           <div className="buttons">
             <a
               href="/resume.pdf"
-              download
+              target="_blank"
+              rel="noreferrer"
             >
-              <FaDownload />
               Resume
             </a>
 
@@ -96,7 +97,6 @@ export default function Hero() {
               target="_blank"
               rel="noreferrer"
             >
-              <FaGithub />
               GitHub
             </a>
 
@@ -105,7 +105,6 @@ export default function Hero() {
               target="_blank"
               rel="noreferrer"
             >
-              <FaLinkedin />
               LinkedIn
             </a>
           </div>

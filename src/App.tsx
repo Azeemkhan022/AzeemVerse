@@ -1,12 +1,14 @@
 import { useState } from "react";
 
 import "./index.css";
+
 import CustomCursor from "./components/ui/CustomCursor";
 import Navbar from "./components/navbar/Navbar";
 import LoadingScreen from "./components/loading/LoadingScreen";
 import BackToTop from "./components/ui/BackToTop";
 import UniverseScene from "./scenes/UniverseScene";
 import ScrollProgress from "./components/ui/ScrollProgress";
+
 import Hero from "./components/hero/Hero";
 import About from "./components/about/About";
 import Skills from "./components/skills/Skills";
@@ -28,9 +30,12 @@ export default function App() {
 
   return (
     <>
-        <CustomCursor />
+      <CustomCursor />
+
       <Navbar />
-        <ScrollProgress />
+
+      <ScrollProgress />
+
       <UniverseScene />
 
       <main className="app">
@@ -45,7 +50,5 @@ export default function App() {
 
       <BackToTop />
     </>
-
-  
   );
 }

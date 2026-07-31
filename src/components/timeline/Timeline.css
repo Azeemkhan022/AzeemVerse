@@ -1,77 +1,619 @@
-.timeline {
-  min-height: 100vh;
-  padding: 100px 40px;
-  position: relative;
-  z-index: 2;
+/* ==========================================
+   TIMELINE SECTION
+========================================== */
+
+.timeline{
+
+position:relative;
+
+min-height:100vh;
+
+padding:110px 40px;
+
+overflow:hidden;
+
+z-index:2;
+
 }
 
-.timeline-container {
-  max-width: 900px;
-  margin: auto;
+/* ==========================================
+   BACKGROUND GLOW
+========================================== */
+
+.timeline-blur{
+
+position:absolute;
+
+border-radius:50%;
+
+filter:blur(120px);
+
+opacity:.35;
+
+z-index:0;
+
 }
 
-.timeline-title {
-  color: white;
-  font-size: 52px;
-  margin-bottom: 70px;
+.timeline-blur-left{
+
+width:380px;
+
+height:380px;
+
+background:#00E5FF;
+
+left:-120px;
+
+top:-120px;
+
 }
 
-.timeline-line {
-  position: relative;
-  border-left: 3px solid rgba(0, 229, 255, 0.5);
-  padding-left: 50px;
+.timeline-blur-right{
+
+width:380px;
+
+height:380px;
+
+background:#7C3AED;
+
+right:-120px;
+
+bottom:-120px;
+
 }
 
-.timeline-item {
-  position: relative;
-  margin-bottom: 60px;
+/* ==========================================
+   CONTAINER
+========================================== */
+
+.timeline-container{
+
+position:relative;
+
+z-index:2;
+
+max-width:950px;
+
+margin:auto;
+
 }
 
-.timeline-dot {
-  position: absolute;
-  left: -61px;
-  top: 8px;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: #00e5ff;
-  box-shadow: 0 0 20px #00e5ff;
+.timeline-title{
+
+font-size:clamp(42px,5vw,60px);
+
+color:#fff;
+
+line-height:1.15;
+
+margin:20px 0;
+
 }
 
-.timeline-year {
-  color: #00e5ff;
-  font-weight: 700;
+.timeline-subtitle{
+
+max-width:720px;
+
+font-size:18px;
+
+line-height:1.9;
+
+color:#d4d4d4;
+
+margin-bottom:70px;
+
 }
 
-.timeline-content h3 {
-  color: white;
-  margin: 10px 0;
+/* ==========================================
+   TIMELINE LINE
+========================================== */
+
+.timeline-line{
+
+position:relative;
+
+margin-top:20px;
+
+padding-left:55px;
+
 }
 
-.timeline-content h4 {
-  color: #bfbfbf;
-  margin-bottom: 12px;
+.timeline-line::before{
+
+content:"";
+
+position:absolute;
+
+left:14px;
+
+top:0;
+
+bottom:0;
+
+width:4px;
+
+border-radius:999px;
+
+background:linear-gradient(
+
+180deg,
+
+#00E5FF,
+
+#4F46E5,
+
+#7C3AED
+
+);
+
+box-shadow:
+
+0 0 20px rgba(0,229,255,.45);
+
 }
 
-.timeline-content p {
-  color: #d7d7d7;
-  line-height: 1.8;
+/* ==========================================
+   ITEM
+========================================== */
+
+.timeline-item{
+
+position:relative;
+
+margin-bottom:42px;
+
+padding:32px;
+
+border-radius:24px;
+
+background:rgba(255,255,255,.05);
+
+backdrop-filter:blur(18px);
+
+-webkit-backdrop-filter:blur(18px);
+
+border:1px solid rgba(255,255,255,.08);
+
+transition:.4s;
+
+overflow:hidden;
+
 }
 
-@media (max-width: 768px) {
-  .timeline {
-    padding: 80px 20px;
-  }
+.timeline-item:hover{
 
-  .timeline-title {
-    font-size: 38px;
-  }
+transform:translateY(-8px);
 
-  .timeline-line {
-    padding-left: 35px;
-  }
+border-color:rgba(0,229,255,.35);
 
-  .timeline-dot {
-    left: -46px;
-  }
+box-shadow:
+
+0 20px 50px rgba(0,229,255,.15);
+
+}
+
+/* ==========================================
+   DOT
+========================================== */
+
+.timeline-dot{
+
+position:absolute;
+
+left:-52px;
+
+top:34px;
+
+width:20px;
+
+height:20px;
+
+border-radius:50%;
+
+background:#00E5FF;
+
+border:4px solid #0F172A;
+
+box-shadow:
+
+0 0 25px #00E5FF;
+
+z-index:3;
+
+}
+
+/* ==========================================
+   CONTENT
+========================================== */
+
+.timeline-content{
+
+display:flex;
+
+flex-direction:column;
+
+}
+
+.timeline-year{
+
+display:inline-flex;
+
+align-items:center;
+
+width:max-content;
+
+padding:8px 16px;
+
+margin-bottom:18px;
+
+border-radius:999px;
+
+background:rgba(0,229,255,.12);
+
+border:1px solid rgba(0,229,255,.25);
+
+color:#00E5FF;
+
+font-size:14px;
+
+font-weight:700;
+
+letter-spacing:.5px;
+
+}
+
+.timeline-content h3{
+
+font-size:28px;
+
+font-weight:700;
+
+color:#ffffff;
+
+margin-bottom:10px;
+
+}
+
+.timeline-content h4{
+
+font-size:18px;
+
+font-weight:500;
+
+color:#b8b8b8;
+
+margin-bottom:18px;
+
+}
+
+.timeline-content p{
+
+font-size:16px;
+
+line-height:1.8;
+
+color:#d8d8d8;
+
+}
+
+/* ==========================================
+   SHINE EFFECT
+========================================== */
+
+.timeline-item::before{
+
+content:"";
+
+position:absolute;
+
+top:0;
+
+left:-120%;
+
+width:60%;
+
+height:100%;
+
+background:linear-gradient(
+90deg,
+transparent,
+rgba(255,255,255,.10),
+transparent
+);
+
+transition:.8s;
+
+pointer-events:none;
+
+}
+
+.timeline-item:hover::before{
+
+left:140%;
+
+}
+
+/* ==========================================
+   TOP ACCENT
+========================================== */
+
+.timeline-item::after{
+
+content:"";
+
+position:absolute;
+
+left:0;
+
+top:0;
+
+width:100%;
+
+height:4px;
+
+background:linear-gradient(
+90deg,
+#00E5FF,
+#4F46E5,
+#7C3AED
+);
+
+opacity:0;
+
+transition:.35s;
+
+}
+
+.timeline-item:hover::after{
+
+opacity:1;
+
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:768px){
+
+.timeline{
+
+padding:80px 20px;
+
+}
+
+.timeline-title{
+
+font-size:40px;
+
+text-align:center;
+
+}
+
+.timeline-subtitle{
+
+text-align:center;
+
+font-size:16px;
+
+margin-bottom:55px;
+
+}
+
+.section-tag{
+
+display:block;
+
+width:max-content;
+
+margin:0 auto;
+
+}
+
+.timeline-line{
+
+padding-left:34px;
+
+}
+
+.timeline-line::before{
+
+left:8px;
+
+}
+
+.timeline-dot{
+
+left:-26px;
+
+width:18px;
+
+height:18px;
+
+}
+
+.timeline-item{
+
+padding:24px;
+
+margin-bottom:30px;
+
+}
+
+.timeline-content h3{
+
+font-size:24px;
+
+}
+
+.timeline-content h4{
+
+font-size:16px;
+
+}
+
+.timeline-content p{
+
+font-size:15px;
+
+}
+
+}
+
+@media(max-width:480px){
+
+.timeline-title{
+
+font-size:34px;
+
+}
+
+.timeline-line{
+
+padding-left:28px;
+
+}
+
+.timeline-line::before{
+
+left:6px;
+
+width:3px;
+
+}
+
+.timeline-dot{
+
+left:-23px;
+
+width:16px;
+
+height:16px;
+
+border-width:3px;
+
+}
+
+.timeline-item{
+
+padding:20px;
+
+}
+
+.timeline-year{
+
+font-size:12px;
+
+padding:7px 12px;
+
+}
+
+.timeline-content h3{
+
+font-size:22px;
+
+}
+
+.timeline-content h4{
+
+font-size:15px;
+
+}
+
+.timeline-content p{
+
+font-size:14px;
+
+line-height:1.7;
+
+}
+
+}
+
+/* ==========================
+   HEADER
+========================== */
+
+.timeline-header{
+
+display:flex;
+
+align-items:center;
+
+gap:18px;
+
+margin-bottom:18px;
+
+}
+
+.timeline-icon{
+
+width:60px;
+
+height:60px;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+border-radius:18px;
+
+background:rgba(0,229,255,.12);
+
+border:1px solid rgba(0,229,255,.25);
+
+color:#00E5FF;
+
+font-size:24px;
+
+flex-shrink:0;
+
+transition:.35s;
+
+}
+
+.timeline-item:hover .timeline-icon{
+
+transform:rotate(10deg) scale(1.08);
+
+box-shadow:
+
+0 0 25px rgba(0,229,255,.3);
+
+}
+
+@media(max-width:768px){
+
+.timeline-header{
+
+align-items:flex-start;
+
+}
+
+.timeline-icon{
+
+width:50px;
+
+height:50px;
+
+font-size:20px;
+
+}
+
+}
+
+@media(max-width:480px){
+
+.timeline-header{
+
+flex-direction:column;
+
+align-items:flex-start;
+
+gap:12px;
+
+}
+
 }

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { about } from "./aboutData";
+import { about } from "../../data/about";
 
 export default function AboutStats() {
   return (

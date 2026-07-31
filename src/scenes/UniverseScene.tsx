@@ -11,6 +11,8 @@ import MeteorShower from "../components/galaxy/MeteorShower";
 import Nebula from "../components/galaxy/Nebula";
 import StarField from "../components/galaxy/StarField";
 
+import { useTheme } from "../context/ThemeContext";
+
 function Universe() {
   const group = useRef<THREE.Group>(null!);
 
@@ -31,6 +33,8 @@ function Universe() {
 }
 
 export default function UniverseScene() {
+  const { theme } = useTheme();
+
   return (
     <div className="universe">
       <Canvas
@@ -42,7 +46,14 @@ export default function UniverseScene() {
           antialias: true,
         }}
       >
-        <color attach="background" args={["#050816"]} />
+        <color
+          attach="background"
+          args={[
+            theme === "dark"
+              ? "#050816"
+              : "#eef4ff",
+          ]}
+        />
 
         <Camera />
 

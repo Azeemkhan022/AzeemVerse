@@ -1,5 +1,14 @@
 import { useEffect, useState } from "react";
-import { FaBars, FaTimes, FaDownload } from "react-icons/fa";
+import {
+  FaBars,
+  FaTimes,
+  FaDownload,
+  FaMoon,
+  FaSun,
+} from "react-icons/fa";
+
+import { useTheme } from "../../context/ThemeContext";
+
 import "./Navbar.css";
 
 const navLinks = [
@@ -12,6 +21,8 @@ const navLinks = [
 ];
 
 export default function Navbar() {
+  const { theme, toggleTheme } = useTheme();
+
   const [active, setActive] = useState("hero");
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -34,34 +45,62 @@ export default function Navbar() {
       }
     );
 
-    sections.forEach((section) => observer.observe(section));
+    sections.forEach((section) =>
+      observer.observe(section)
+    );
 
     const handleScroll = () => {
       setScrolled(window.scrollY > 30);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener(
+      "scroll",
+      handleScroll
+    );
 
     return () => {
       observer.disconnect();
-      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener(
+        "scroll",
+        handleScroll
+      );
     };
   }, []);
 
-  const closeMenu = () => setMenuOpen(false);
+  const closeMenu = () =>
+    setMenuOpen(false);
 
   return (
-    <header className={`navbar ${scrolled ? "navbar-scroll" : ""}`}>
-      <a href="#hero" className="logo">
+    <header
+      className={`navbar ${
+        scrolled
+          ? "navbar-scroll"
+          : ""
+      }`}
+    >
+      <a
+        href="#hero"
+        className="logo"
+      >
         <span>Azeem</span>Verse
       </a>
 
-      <nav className={menuOpen ? "nav nav-open" : "nav"}>
+      <nav
+        className={
+          menuOpen
+            ? "nav nav-open"
+            : "nav"
+        }
+      >
         {navLinks.map((link) => (
           <a
             key={link.id}
             href={`#${link.id}`}
-            className={active === link.id ? "active-link" : ""}
+            className={
+              active === link.id
+                ? "active-link"
+                : ""
+            }
             onClick={closeMenu}
           >
             {link.name}
@@ -70,9 +109,21 @@ export default function Navbar() {
       </nav>
 
       <div className="navbar-right">
+        <button
+          className="theme-btn"
+          onClick={toggleTheme}
+        >
+          {theme === "dark" ? (
+            <FaSun />
+          ) : (
+            <FaMoon />
+          )}
+        </button>
+
         <a
           href="/resume.pdf"
           target="_blank"
+          rel="noreferrer"
           className="resume-btn"
         >
           <FaDownload />
@@ -81,9 +132,15 @@ export default function Navbar() {
 
         <button
           className="menu-btn"
-          onClick={() => setMenuOpen(!menuOpen)}
+          onClick={() =>
+            setMenuOpen(!menuOpen)
+          }
         >
-          {menuOpen ? <FaTimes /> : <FaBars />}
+          {menuOpen ? (
+            <FaTimes />
+          ) : (
+            <FaBars />
+          )}
         </button>
       </div>
     </header>

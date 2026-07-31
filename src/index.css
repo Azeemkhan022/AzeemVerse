@@ -1,3 +1,52 @@
+:root{
+
+--bg:#050816;
+--bg-secondary:#0d1224;
+
+--card:rgba(255,255,255,.05);
+
+--glass:rgba(255,255,255,.06);
+
+--border:rgba(255,255,255,.08);
+
+--primary:#00E5FF;
+
+--secondary:#8B5CF6;
+
+--text:#ffffff;
+
+--text-secondary:#cfcfcf;
+
+--shadow:0 15px 40px rgba(0,0,0,.25);
+
+transition:.35s;
+
+}
+
+[data-theme="light"]{
+
+--bg:#eef4ff;
+
+--bg-secondary:#ffffff;
+
+--card:rgba(255,255,255,.82);
+
+--glass:rgba(255,255,255,.92);
+
+--border:rgba(0,0,0,.08);
+
+--primary:#2563eb;
+
+--secondary:#7c3aed;
+
+--text:#0f172a;
+
+--text-secondary:#475569;
+
+--shadow:0 15px 35px rgba(0,0,0,.08);
+
+}
+
 html,
 body,
 #root{
@@ -14,15 +63,60 @@ overflow-x:hidden;
 
 scroll-behavior:smooth;
 
-background:#050816;
-
 font-family:Inter,sans-serif;
+
+background:var(--bg);
+
+color:var(--text);
+
+transition:
+background .4s,
+color .4s;
+
+}
+
+body{
+
+background:
+radial-gradient(circle at top right,
+rgba(0,229,255,.12),
+transparent 35%),
+
+radial-gradient(circle at bottom left,
+rgba(124,58,237,.12),
+transparent 30%),
+
+var(--bg);
 
 }
 
 *{
 
+margin:0;
+
+padding:0;
+
 box-sizing:border-box;
+
+transition:
+background .35s,
+color .35s,
+border-color .35s,
+box-shadow .35s;
+
+}
+
+a{
+
+color:inherit;
+
+}
+
+img{
+
+display:block;
+
+max-width:100%;
 
 }
 
@@ -57,5 +151,112 @@ section{
 position:relative;
 
 z-index:2;
+
+padding-inline:20px;
+
+}
+
+::-webkit-scrollbar{
+
+width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+background:var(--bg);
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:linear-gradient(
+
+180deg,
+
+var(--primary),
+
+var(--secondary)
+
+);
+
+border-radius:20px;
+
+}
+
+::selection{
+
+background:var(--primary);
+
+color:#000;
+
+}
+
+button{
+
+font-family:inherit;
+
+}
+
+input,
+textarea{
+
+font-family:inherit;
+
+}
+
+.glass{
+
+background:var(--glass);
+
+backdrop-filter:blur(18px);
+
+border:1px solid var(--border);
+
+box-shadow:var(--shadow);
+
+}
+
+.card-hover{
+
+transition:.35s;
+
+}
+
+.card-hover:hover{
+
+transform:translateY(-8px);
+
+box-shadow:
+
+0 20px 45px rgba(0,0,0,.18);
+
+}
+
+.gradient-text{
+
+background:linear-gradient(
+
+90deg,
+
+var(--primary),
+
+var(--secondary)
+
+);
+
+-webkit-background-clip:text;
+
+-webkit-text-fill-color:transparent;
+
+}
+
+@media(max-width:768px){
+
+section{
+
+padding-inline:15px;
+
+}
 
 }

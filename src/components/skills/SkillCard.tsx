@@ -4,44 +4,128 @@ import type { Skill } from "../../data/skills";
 
 interface Props {
   skill: Skill;
+  index: number;
 }
 
-export default function SkillCard({ skill }: Props) {
+const progress: Record<string, number> = {
+  Advanced: 90,
+  Intermediate: 75,
+  Beginner: 55,
+};
+
+export default function SkillCard({
+  skill,
+  index,
+}: Props) {
   return (
     <motion.div
       className="skill-card"
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{
+        opacity: 0,
+        y: 60,
+      }}
+      whileInView={{
+        opacity: 1,
+        y: 0,
+      }}
       whileHover={{
-        scale: 1.05,
-        y: -8,
+        y: -12,
+        scale: 1.02,
       }}
       transition={{
-        duration: 0.4,
+        duration: 0.45,
+        delay: index * 0.08,
       }}
-      viewport={{ once: true }}
+      viewport={{
+        once: true,
+      }}
       style={{
         borderColor: skill.color,
       }}
     >
-      <div
-        className="skill-icon"
-        style={{ color: skill.color }}
-      >
-        {skill.icon}
+      {/* Top */}
+
+      <div className="skill-top">
+
+        <div
+          className="skill-icon"
+          style={{
+            background: `${skill.color}22`,
+            color: skill.color,
+          }}
+        >
+          {skill.icon}
+        </div>
+
+        <div className="skill-heading">
+          <h3>{skill.title}</h3>
+
+          <span
+            className="skill-level"
+            style={{
+              color: skill.color,
+            }}
+          >
+            {skill.level}
+          </span>
+        </div>
+
       </div>
 
-      <h3>{skill.title}</h3>
+      {/* Progress */}
 
-      <p className="skill-level">
-        {skill.level}
-      </p>
+      <div className="progress-wrapper">
 
-      <ul className="tech-list">
+        <div className="progress-header">
+          <span>Proficiency</span>
+
+          <span>
+            {progress[skill.level]}%
+          </span>
+        </div>
+
+        <div className="progress-bar">
+
+          <motion.div
+            className="progress-fill"
+            style={{
+              background: skill.color,
+            }}
+            initial={{
+              width: 0,
+            }}
+            whileInView={{
+              width: `${progress[skill.level]}%`,
+            }}
+            viewport={{
+              once: true,
+            }}
+            transition={{
+              duration: 1.2,
+            }}
+          />
+
+        </div>
+
+      </div>
+
+      {/* Technologies */}
+
+      <div className="tech-tags">
+
         {skill.technologies.map((tech) => (
-          <li key={tech}>{tech}</li>
+          <span
+            key={tech}
+            style={{
+              borderColor: skill.color,
+            }}
+          >
+            {tech}
+          </span>
         ))}
-      </ul>
+
+      </div>
+
     </motion.div>
   );
 }

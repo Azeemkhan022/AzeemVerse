@@ -1,8 +1,16 @@
 import "./Contact.css";
+import { motion } from "framer-motion";
 import { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 
-import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
+import {
+  FaGithub,
+  FaLinkedin,
+  FaEnvelope,
+  FaMapMarkerAlt,
+  FaPhoneAlt,
+} from "react-icons/fa";
+
 import { SiLeetcode } from "react-icons/si";
 
 import ContactCard from "./ContactCard";
@@ -13,7 +21,9 @@ export default function Contact() {
 
   const [loading, setLoading] = useState(false);
 
-  const sendEmail = async (e: React.FormEvent<HTMLFormElement>) => {
+  const sendEmail = async (
+    e: React.FormEvent<HTMLFormElement>
+  ) => {
     e.preventDefault();
 
     if (!form.current) return;
@@ -40,94 +50,154 @@ export default function Contact() {
   };
 
   return (
-    <section className="contact" id="contact">
+    <section
+      className="contact"
+      id="contact"
+    >
+      {/* Background Glow */}
+
+      <div className="contact-blur contact-blur-left"></div>
+      <div className="contact-blur contact-blur-right"></div>
+
       <div className="contact-container">
-        <p className="section-tag">CONTACT</p>
 
-        <h2 className="contact-title">
-          Let's Build Something Amazing
-        </h2>
-
-        <div className="contact-grid">
-          <ContactCard title="Email" value={contact.email} />
-          <ContactCard title="Phone" value={contact.phone} />
-          <ContactCard title="Location" value={contact.location} />
-        </div>
-
-        <form
-          ref={form}
-          onSubmit={sendEmail}
-          className="contact-form"
+        <motion.p
+          className="section-tag"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
         >
-          <input
-            type="text"
-            name="user_name"
-            placeholder="Your Name"
-            required
-          />
+          CONTACT
+        </motion.p>
 
-          <input
-            type="email"
-            name="user_email"
-            placeholder="Your Email"
-            required
-          />
+        <motion.h2
+          className="contact-title"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ delay: .2 }}
+          viewport={{ once: true }}
+        >
+          Let's Build Something Amazing Together
+        </motion.h2>
 
-          <input
-            type="text"
-            name="subject"
-            placeholder="Subject"
-            required
-          />
+        <motion.p
+          className="contact-subtitle"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ delay: .4 }}
+          viewport={{ once: true }}
+        >
+          I'm always open to discussing internships,
+          freelance opportunities, collaborations,
+          and software engineering roles.
+        </motion.p>
 
-          <textarea
-            rows={6}
-            name="message"
-            placeholder="Your Message"
-            required
-          />
+        <div className="contact-wrapper">
 
-          <button
-            type="submit"
-            disabled={loading}
+          {/* LEFT */}
+
+          <div className="contact-left">
+
+            <ContactCard
+              icon={<FaEnvelope />}
+              title="Email"
+              value={contact.email}
+            />
+
+            <ContactCard
+              icon={<FaPhoneAlt />}
+              title="Phone"
+              value={contact.phone}
+            />
+
+            <ContactCard
+              icon={<FaMapMarkerAlt />}
+              title="Location"
+              value={contact.location}
+            />
+
+            <div className="social-links">
+
+              <a
+                href="https://github.com/Azeemkhan022"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <FaGithub />
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/azeemkh022/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <FaLinkedin />
+              </a>
+
+              <a
+                href="https://leetcode.com/u/Mohd_Azeem_Khan/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <SiLeetcode />
+              </a>
+
+            </div>
+
+          </div>
+
+          {/* RIGHT */}
+
+          <motion.form
+            ref={form}
+            onSubmit={sendEmail}
+            className="contact-form"
+            initial={{ opacity: 0, x: 60 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
           >
-            {loading ? "Sending..." : "Send Message"}
-          </button>
-        </form>
 
-        <div className="social-links">
-          <a
-            href="https://github.com/Azeemkhan022"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <FaGithub />
-          </a>
+            <input
+              type="text"
+              name="user_name"
+              placeholder="Your Name"
+              required
+            />
 
-          <a
-            href="https://www.linkedin.com/in/azeemkh022/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <FaLinkedin />
-          </a>
+            <input
+              type="email"
+              name="user_email"
+              placeholder="Your Email"
+              required
+            />
 
-          <a
-            href="https://leetcode.com/u/Mohd_Azeem_Khan/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <SiLeetcode />
-          </a>
+            <input
+              type="text"
+              name="subject"
+              placeholder="Subject"
+              required
+            />
 
-          <a
-            href="https://mail.google.com/mail/?view=cm&fs=1&to=azeem.khan02207@gmail.com"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <FaEnvelope />
-          </a>
+            <textarea
+              rows={6}
+              name="message"
+              placeholder="Write your message..."
+              required
+            />
+
+            <button
+              type="submit"
+              disabled={loading}
+            >
+              {loading
+                ? "Sending..."
+                : "Send Message 🚀"}
+            </button>
+
+          </motion.form>
+
         </div>
+
       </div>
     </section>
   );
