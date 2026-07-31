@@ -1,17 +1,35 @@
 export default function Lights() {
   return (
     <>
-      <ambientLight intensity={1.5} />
+      {/* Ambient light */}
+      <ambientLight intensity={0.2} />
 
-      <directionalLight
-        position={[5, 10, 5]}
-        intensity={3}
+      {/* Galaxy core light */}
+      <pointLight
+        position={[0, 0, 0]}
+        intensity={15}
+        color="#7c3aed"
       />
 
+      {/* Blue accent */}
       <pointLight
-        position={[-8, -5, -5]}
+        position={[10, 5, 5]}
+        intensity={5}
+        color="#3b82f6"
+      />
+
+      {/* Cyan accent */}
+      <pointLight
+        position={[-10, -5, 5]}
+        intensity={3}
+        color="#06b6d4"
+      />
+
+      {/* White fill */}
+      <pointLight
+        position={[0, 15, 20]}
         intensity={2}
-        color="#4facfe"
+        color="white"
       />
     </>
   );

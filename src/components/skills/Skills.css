@@ -1,0 +1,47 @@
+.skills {
+  min-height: 100vh;
+  padding: 100px 40px;
+}
+
+.skills-heading {
+  text-align: center;
+  color: white;
+  font-size: 52px;
+  margin-bottom: 60px;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+}
+
+.skill-planet {
+  background: rgba(255,255,255,.05);
+  border: 2px solid;
+  border-radius: 24px;
+  padding: 30px;
+  text-align: center;
+  backdrop-filter: blur(15px);
+  transition: .3s;
+}
+
+.skill-icon {
+  font-size: 48px;
+  margin-bottom: 18px;
+}
+
+.skill-planet h3 {
+  color: white;
+  margin-bottom: 10px;
+}
+
+.skill-planet p {
+  color: #00E5FF;
+  margin-bottom: 12px;
+}
+
+.skill-planet small {
+  color: #cccccc;
+  line-height: 1.6;
+}

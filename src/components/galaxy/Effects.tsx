@@ -1,12 +1,13 @@
-import { EffectComposer, Bloom } from "@react-three/postprocessing";
+import { Bloom, EffectComposer } from "@react-three/postprocessing";
 
 export default function Effects() {
   return (
     <EffectComposer>
       <Bloom
-        intensity={1.2}
-        luminanceThreshold={0}
-        luminanceSmoothing={0.8}
+        intensity={0.55}
+        luminanceThreshold={0.35}
+        luminanceSmoothing={0.9}
+        mipmapBlur
       />
     </EffectComposer>
   );
