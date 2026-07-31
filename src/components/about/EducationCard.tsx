@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { education } from "../../data/education";
 
 export default function EducationCard() {
   return (
@@ -11,15 +12,19 @@ export default function EducationCard() {
     >
       <h3>🎓 Education</h3>
 
-      <h4>B.Tech - Computer Science & Data Science</h4>
+      {education.map((item) => (
+        <div key={item.id} className="education-item">
+          <h4>{item.degree}</h4>
 
-      <p>Axis Institute of Technology & Management</p>
+          <p>{item.institute}</p>
 
-      <span>2023 - 2027</span>
+          <span>{item.duration}</span>
 
-      <div className="cgpa-box">
-        CGPA <strong>6.4</strong>
-      </div>
+          <div className="cgpa-box">
+            <strong>{item.score}</strong>
+          </div>
+        </div>
+      ))}
     </motion.div>
   );
 }

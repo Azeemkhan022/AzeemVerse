@@ -6,13 +6,13 @@ export const education: Education[] = [
     degree: "B.Tech Computer Science & Data Science",
     institute: "Axis Institute of Technology and Management, Kanpur (AKTU)",
     duration: "2023 - 2027",
-    score: "CGPA 6.4",
+    score: "CGPA 7",
   },
 
   {
     id: 2,
     degree: "Class 12",
-    institute: "CBSE",
+    institute: "Seth M.R. Jaipuria School",
     duration: "2022 - 2023",
     score: "66.6%",
   },
@@ -20,7 +20,7 @@ export const education: Education[] = [
   {
     id: 3,
     degree: "Class 10",
-    institute: "CBSE",
+    institute: "Noorul Huda English Medium School",
     duration: "2020 - 2021",
     score: "83.4%",
   },

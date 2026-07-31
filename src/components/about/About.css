@@ -290,4 +290,42 @@ grid-template-columns:1fr;
   border-radius: 999px;
   background: rgba(0,229,255,.15);
   color: white;
+} 
+
+.education-item{
+  margin-bottom:30px;
+  padding-bottom:20px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.education-item:last-child{
+  margin-bottom:0;
+  padding-bottom:0;
+  border-bottom:none;
+}
+
+.education-item h4{
+  color:#fff;
+  font-size:1.1rem;
+  margin-bottom:8px;
+}
+
+.education-item p{
+  color:#cfcfcf;
+  margin-bottom:6px;
+}
+
+.education-item span{
+  color:#8aa2c5;
+  font-size:.95rem;
+}
+
+.cgpa-box{
+  display:inline-block;
+  margin-top:12px;
+  padding:8px 18px;
+  border-radius:12px;
+  background:rgba(0,229,255,.12);
+  border:1px solid rgba(0,229,255,.25);
+  color:#00E5FF;
 }

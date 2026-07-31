@@ -18,7 +18,7 @@ export const personal: PersonalInfo = {
 
   github: "https://github.com/Azeemkhan022",
 
-  linkedin: "",
+  linkedin: "https://www.linkedin.com/in/azeemkh022/",
 
   portfolio: "",
 

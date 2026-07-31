@@ -42,7 +42,7 @@ title:"React",
 
 icon:"⚛️",
 
-level:"Advanced",
+level:"Intermediate",
 
 technologies:[
 "Hooks",
