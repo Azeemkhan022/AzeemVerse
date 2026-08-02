@@ -4,35 +4,43 @@ import { useRef } from "react";
 import * as THREE from "three";
 
 export default function Camera() {
-  const cameraRef = useRef<THREE.PerspectiveCamera>(null!);
+  const camera = useRef<THREE.PerspectiveCamera>(null!);
 
   useFrame(({ mouse }) => {
-    if (!cameraRef.current) return;
+    if (!camera.current) return;
 
-    const targetX = mouse.x * 2;
-    const targetY = mouse.y * 1.2;
+    const targetX = mouse.x * 3;
+    const targetY = mouse.y * 1.8;
 
-    cameraRef.current.position.x = THREE.MathUtils.lerp(
-      cameraRef.current.position.x,
+    camera.current.position.x = THREE.MathUtils.lerp(
+      camera.current.position.x,
       targetX,
-      0.05
+      0.03
     );
 
-    cameraRef.current.position.y = THREE.MathUtils.lerp(
-      cameraRef.current.position.y,
+    camera.current.position.y = THREE.MathUtils.lerp(
+      camera.current.position.y,
       targetY,
+      0.03
+    );
+
+    camera.current.position.z = THREE.MathUtils.lerp(
+      camera.current.position.z,
+      35,
       0.05
     );
 
-    cameraRef.current.lookAt(0, 0, 0);
+    camera.current.lookAt(0, 0, 0);
   });
 
   return (
     <PerspectiveCamera
-      ref={cameraRef}
+      ref={camera}
       makeDefault
-      position={[0, 0, 25]}
-      fov={50}
+      position={[0, 0, 35]}
+      fov={60}
+      near={0.1}
+      far={2000}
     />
   );
 }

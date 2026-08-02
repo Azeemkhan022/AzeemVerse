@@ -1,600 +1,785 @@
-/* ===========================
+/* ==========================================
    HERO SECTION
-=========================== */
+========================================== */
 
-.hero {
-  position: relative;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 100px 40px 60px;
-  overflow: hidden;
-  z-index: 2;
+.hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:100px 40px 60px;
+    overflow:hidden;
+    z-index:2;
+}
+.hero-container{
+
+    position:relative;
+    z-index:2;
+
+    width:min(1250px,100%);
+
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    gap:80px;
+
+    align-items:center;
+
+    padding:70px;
+
+    border-radius:32px;
+
+    background:rgba(12,18,35,.72);
+
+    backdrop-filter:blur(22px);
+    -webkit-backdrop-filter:blur(22px);
+
+    border:1px solid var(--border);
+
+    box-shadow:var(--shadow);
+
 }
 
-.hero-container {
-  position: relative;
-  z-index: 2;
+/* Put this OUTSIDE the block */
 
-  width: min(1250px, 100%);
+[data-theme="light"] .hero-container{
 
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  align-items: center;
-  gap: 80px;
+    background:rgba(255,255,255,.78);
 
-  padding: 70px;
-
-  border-radius: 32px;
-
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-
-  background: rgba(255, 255, 255, 0.05);
-
-  border: 1px solid rgba(255, 255, 255, 0.08);
-
-  box-shadow:
-    0 20px 80px rgba(0, 0, 0, .35),
-    inset 0 0 0 1px rgba(255,255,255,.04);
 }
 
-/* ===========================
-   BACKGROUND EFFECTS
-=========================== */
+/* ==========================================
+   BACKGROUND GLOW
+========================================== */
 
-.hero-circle {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(120px);
-  opacity: .55;
-  z-index: 0;
+.hero-circle{
+
+    position:absolute;
+
+    border-radius:50%;
+
+    filter:blur(120px);
+
+    opacity:.55;
+
+    z-index:0;
+
 }
 
-.hero-circle-one {
-  width: 420px;
-  height: 420px;
+.hero-circle-one{
 
-  background: #00E5FF;
+    width:420px;
+    height:420px;
 
-  top: -120px;
-  left: -120px;
+    background:var(--primary);
+
+    left:-120px;
+    top:-120px;
+
 }
 
-.hero-circle-two {
-  width: 380px;
-  height: 380px;
+.hero-circle-two{
 
-  background: #7c3aed;
+    width:380px;
+    height:380px;
 
-  bottom: -100px;
-  right: -80px;
+    background:var(--secondary);
+
+    right:-80px;
+    bottom:-100px;
+
 }
 
-/* ===========================
+/* ==========================================
    LEFT
-=========================== */
+========================================== */
 
-.hero-left {
-  position: relative;
-  z-index: 2;
+.hero-left{
+
+    position:relative;
+
+    z-index:2;
+
 }
 
-.hello {
+.hello{
 
-  display: inline-block;
+    display:inline-block;
 
-  margin-bottom: 18px;
+    margin-bottom:18px;
 
-  padding: 10px 20px;
+    padding:10px 20px;
 
-  border-radius: 999px;
+    border-radius:999px;
 
-  background: rgba(0,229,255,.10);
+    background:color-mix(in srgb,var(--primary) 12%,transparent);
 
-  border: 1px solid rgba(0,229,255,.25);
+    border:1px solid color-mix(in srgb,var(--primary) 30%,transparent);
 
-  color: #00E5FF;
+    color:var(--primary);
 
-  font-size: 15px;
+    font-size:15px;
 
-  font-weight: 600;
+    font-weight:600;
 
-  letter-spacing: 1px;
+    letter-spacing:1px;
+
 }
 
-.hero-name {
+.hero-name{
 
-  font-size: clamp(52px,7vw,76px);
+    font-size:clamp(52px,7vw,76px);
 
-  line-height: 1.05;
+    line-height:1.05;
 
-  margin: 22px 0;
+    margin:22px 0;
 
-  font-weight: 800;
+    font-weight:800;
 
-  background: linear-gradient(
-    90deg,
-    #ffffff,
-    #00E5FF,
-    #7C3AED,
-    #ffffff
-  );
+    background:var(--hero-gradient);
 
-  background-size: 300%;
+    background-size:300%;
 
-  background-clip: text;
-  -webkit-background-clip: text;
+    background-clip:text;
+    -webkit-background-clip:text;
 
-  color: transparent;
-  -webkit-text-fill-color: transparent;
+    color:transparent;
+    -webkit-text-fill-color:transparent;
 
-  animation: gradientFlow 8s linear infinite;
+    animation:gradientFlow 8s linear infinite;
+
 }
 
-.hero-title {
+.hero-title{
 
-  font-size: clamp(24px,3vw,36px);
+    font-size:clamp(24px,3vw,36px);
 
-  color: #A855F7;
+    color:var(--secondary);
 
-  font-weight: 700;
+    font-weight:700;
 
-  margin-bottom: 24px;
+    margin-bottom:24px;
 
-  min-height: 48px;
+    min-height:48px;
+
 }
 
-.description {
+.description{
 
-  max-width: 620px;
+    max-width:620px;
 
-  color: rgba(255,255,255,.82);
+    color:var(--text-secondary);
 
-  line-height: 1.9;
+    line-height:1.9;
 
-  font-size: 18px;
+    font-size:18px;
 
-  margin-bottom: 32px;
+    margin-bottom:32px;
+
 }
 
-/* ===========================
+/* ==========================================
    TECH STACK
-=========================== */
+========================================== */
 
-.tech-stack {
+.tech-stack{
 
-  display: flex;
+    display:flex;
 
-  flex-wrap: wrap;
+    flex-wrap:wrap;
 
-  gap: 14px;
+    gap:14px;
 
-  margin-bottom: 38px;
+    margin-bottom:38px;
+
 }
 
-.tech-stack span {
+.tech-stack span{
 
-  padding: 12px 22px;
+    padding:12px 22px;
 
-  border-radius: 999px;
+    border-radius:999px;
 
-  background: rgba(255,255,255,.05);
+    background:var(--card);
 
-  border: 1px solid rgba(255,255,255,.08);
+    border:1px solid var(--border);
 
-  transition: .35s;
+    color:var(--text);
 
-  font-weight: 600;
+    font-weight:600;
+
+    transition:.35s;
+
 }
 
-.tech-stack span:hover {
+.tech-stack span:hover{
 
-  transform: translateY(-6px);
+    transform:translateY(-6px);
 
-  background: #00E5FF;
+    background:var(--primary);
 
-  color: black;
+    color:#000;
 
-  box-shadow: 0 0 28px rgba(0,229,255,.45);
+    box-shadow:0 0 28px rgba(0,229,255,.35);
+
 }
 
-/* ===========================
+/* ==========================================
    BUTTONS
-=========================== */
+========================================== */
 
-.buttons {
+.buttons{
 
-  display: flex;
+    display:flex;
 
-  flex-wrap: wrap;
+    flex-wrap:wrap;
 
-  gap: 18px;
+    gap:18px;
 
-  margin-top: 10px;
+    margin-top:10px;
+
 }
 
-.buttons a {
+.buttons a{
 
-  display: inline-flex;
+    display:inline-flex;
 
-  align-items: center;
+    align-items:center;
 
-  gap: 10px;
+    justify-content:center;
 
-  padding: 16px 34px;
+    gap:10px;
 
-  border-radius: 999px;
+    padding:16px 34px;
 
-  text-decoration: none;
+    border-radius:999px;
 
-  font-weight: 700;
+    text-decoration:none;
 
-  transition: .35s;
+    font-weight:700;
 
-  position: relative;
+    transition:.35s;
 
-  overflow: hidden;
+    overflow:hidden;
+
+    position:relative;
+
 }
 
-.buttons a:first-child {
+.buttons a:first-child{
 
-  background: linear-gradient(
-      135deg,
-      #00E5FF,
-      #00B8D4
-  );
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
 
-  color: black;
+    color:#fff;
+
 }
 
-.buttons a:not(:first-child) {
+.buttons a:not(:first-child){
 
-  background: rgba(255,255,255,.06);
+    background:var(--card);
 
-  color: white;
+    border:1px solid var(--border);
 
-  border: 1px solid rgba(255,255,255,.08);
+    color:var(--text);
+
 }
 
-.buttons a::before {
+.buttons a::before{
 
-  content: "";
+    content:"";
 
-  position: absolute;
+    position:absolute;
 
-  top: -50%;
+    left:-70px;
+    top:-50%;
 
-  left: -70px;
+    width:30px;
+    height:220%;
 
-  width: 28px;
+    transform:rotate(25deg);
 
-  height: 220%;
+    background:rgba(255,255,255,.45);
 
-  transform: rotate(25deg);
+    transition:.7s;
 
-  background: rgba(255,255,255,.45);
-
-  transition: .7s;
 }
 
-.buttons a:hover::before {
+.buttons a:hover::before{
 
-  left: 140%;
+    left:140%;
+
 }
 
-.buttons a:hover {
+.buttons a:hover{
 
-  transform: translateY(-5px);
+    transform:translateY(-5px);
 
-  box-shadow: 0 0 30px rgba(0,229,255,.35);
+    box-shadow:0 0 28px rgba(0,229,255,.28);
+
+}
+/* ==========================================
+   HERO STATS
+========================================== */
+
+.hero-stats{
+
+    margin-top:55px;
+
+    display:flex;
+
+    gap:30px;
+
+    flex-wrap:wrap;
+
 }
 
-/* ===========================
-   STATS
-=========================== */
+.hero-stats div{
 
-.hero-stats {
+    min-width:120px;
 
-  margin-top: 55px;
+    padding:22px;
 
-  display: flex;
+    border-radius:20px;
 
-  gap: 30px;
+    background:var(--card);
 
-  flex-wrap: wrap;
+    border:1px solid var(--border);
+
+    transition:.35s;
+
 }
 
-.hero-stats div {
+.hero-stats div:hover{
 
-  min-width: 120px;
+    transform:translateY(-8px);
 
-  padding: 22px;
+    border-color:var(--primary);
 
-  border-radius: 20px;
+    box-shadow:0 15px 35px rgba(0,229,255,.15);
 
-  background: rgba(255,255,255,.05);
-
-  border: 1px solid rgba(255,255,255,.08);
-
-  transition: .35s;
 }
 
-.hero-stats div:hover {
+.hero-stats h3{
 
-  transform: translateY(-8px);
+    color:var(--primary);
 
-  border-color: rgba(0,229,255,.45);
+    font-size:30px;
+
+    margin-bottom:8px;
+
 }
 
-.hero-stats h3 {
+.hero-stats p{
 
-  color: #00E5FF;
+    color:var(--text-secondary);
 
-  font-size: 30px;
+    font-size:14px;
 
-  margin-bottom: 8px;
 }
 
-.hero-stats p {
-
-  color: rgba(255,255,255,.75);
-
-  font-size: 14px;
-}
-
-@keyframes gradientFlow {
-  from {
-    background-position: 0%;
-  }
-  to {
-    background-position: 300%;
-  }
-}
-
-/* ===========================
+/* ==========================================
    RIGHT SIDE
-=========================== */
+========================================== */
 
-.hero-right {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: relative;
+.hero-right{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    position:relative;
+
 }
 
-/* ===========================
+/* ==========================================
    AVATAR
-=========================== */
+========================================== */
 
-.hero-avatar {
-  position: relative;
-  width: 430px;
-  height: 430px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.hero-avatar{
+
+    position:relative;
+
+    width:430px;
+
+    height:430px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
 }
 
-.avatar-glow {
-  position: absolute;
-  width: 380px;
-  height: 380px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(0,229,255,.45),
-    rgba(124,58,237,.15),
-    transparent 75%
-  );
-  filter: blur(60px);
-  animation: pulseGlow 5s ease-in-out infinite;
+.avatar-glow{
+
+    position:absolute;
+
+    width:380px;
+
+    height:380px;
+
+    border-radius:50%;
+
+    background:radial-gradient(
+
+        circle,
+
+        rgba(0,229,255,.45),
+
+        rgba(124,58,237,.15),
+
+        transparent 75%
+
+    );
+
+    filter:blur(60px);
+
+    animation:pulseGlow 5s ease-in-out infinite;
+
 }
 
-.avatar-ring {
-  position: relative;
-  width: 330px;
-  height: 330px;
-  border-radius: 50%;
-  overflow: hidden;
+.avatar-ring{
 
-  background: linear-gradient(
-    135deg,
-    rgba(255,255,255,.08),
-    rgba(255,255,255,.02)
-  );
+    position:relative;
 
-  border: 3px solid rgba(0,229,255,.35);
+    width:330px;
 
-  box-shadow:
-      0 0 40px rgba(0,229,255,.35),
-      0 0 80px rgba(124,58,237,.20);
+    height:330px;
 
-  z-index: 5;
+    overflow:hidden;
+
+    border-radius:50%;
+
+    background:var(--glass);
+
+    border:3px solid color-mix(in srgb,var(--primary) 40%,transparent);
+
+    box-shadow:
+
+        0 0 40px rgba(0,229,255,.30),
+
+        0 0 80px rgba(124,58,237,.18);
+
+    z-index:5;
+
 }
 
-.avatar-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.avatar-image{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
 }
 
-/* ===========================
+/* ==========================================
    ORBITS
-=========================== */
+========================================== */
 
-.orbit {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
+.orbit{
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:50%;
+
 }
 
-.orbit span {
-  position: absolute;
-  width: 18px;
-  height: 18px;
-  background: #00E5FF;
-  border-radius: 50%;
-  box-shadow: 0 0 18px cyan;
+.orbit span{
+
+    position:absolute;
+
+    width:18px;
+
+    height:18px;
+
+    border-radius:50%;
+
 }
 
-.orbit-one {
-  width: 370px;
-  height: 370px;
+.orbit-one{
+
+    width:370px;
+
+    height:370px;
+
 }
 
-.orbit-one span {
-  top: -9px;
-  left: 50%;
-  transform: translateX(-50%);
+.orbit-one span{
+
+    top:-9px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    background:var(--primary);
+
+    box-shadow:0 0 18px var(--primary);
+
 }
 
-.orbit-two {
-  width: 430px;
-  height: 430px;
+.orbit-two{
+
+    width:430px;
+
+    height:430px;
+
 }
 
-.orbit-two span {
-  bottom: -9px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: #A855F7;
-  box-shadow: 0 0 20px #A855F7;
+.orbit-two span{
+
+    bottom:-9px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    background:var(--secondary);
+
+    box-shadow:0 0 18px var(--secondary);
+
 }
 
-/* ===========================
+/* ==========================================
    FLOATING ICONS
-=========================== */
+========================================== */
 
-.floating-icon {
-  position: absolute;
-  width: 60px;
-  height: 60px;
+.floating-icon{
 
-  display: flex;
-  justify-content: center;
-  align-items: center;
+    position:absolute;
 
-  border-radius: 18px;
+    width:60px;
 
-  font-size: 28px;
+    height:60px;
 
-  backdrop-filter: blur(15px);
+    display:flex;
 
-  background: rgba(255,255,255,.07);
+    justify-content:center;
 
-  border: 1px solid rgba(255,255,255,.08);
+    align-items:center;
 
-  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    border-radius:18px;
+
+    font-size:28px;
+
+    background:var(--glass);
+
+    border:1px solid var(--border);
+
+    color:var(--text);
+
+    backdrop-filter:blur(15px);
+
+    box-shadow:0 10px 30px rgba(0,0,0,.20);
+
 }
 
-.java {
-  top: 20px;
-  left: -20px;
+.java{
+
+    top:20px;
+
+    left:-20px;
+
 }
 
-.react {
-  top: 40px;
-  right: -10px;
+.react{
+
+    top:40px;
+
+    right:-10px;
+
 }
 
-.code {
-  bottom: 60px;
-  left: -10px;
+.code{
+
+    bottom:60px;
+
+    left:-10px;
+
 }
 
-.rocket {
-  bottom: 25px;
-  right: -20px;
+.rocket{
+
+    bottom:25px;
+
+    right:-20px;
+
 }
 
-/* ===========================
+/* ==========================================
    MOUSE GLOW
-=========================== */
+========================================== */
 
-.mouse-glow {
-  position: absolute;
+.mouse-glow{
 
-  width: 320px;
-  height: 320px;
+    position:absolute;
 
-  border-radius: 50%;
+    width:320px;
 
-  pointer-events: none;
+    height:320px;
 
-  transform: translate(-50%, -50%);
+    border-radius:50%;
 
-  background: radial-gradient(
-    circle,
-    rgba(0,229,255,.18),
-    transparent 70%
-  );
+    transform:translate(-50%,-50%);
 
-  filter: blur(45px);
+    pointer-events:none;
 
-  transition:
-      left .08s linear,
-      top .08s linear;
+    background:radial-gradient(
 
-  z-index: 0;
+        circle,
+
+        rgba(0,229,255,.18),
+
+        transparent 70%
+
+    );
+
+    filter:blur(45px);
+
+    transition:
+
+        left .08s linear,
+
+        top .08s linear;
+
+    z-index:0;
+
 }
 
-/* ===========================
-   SCROLL
-=========================== */
+/* ==========================================
+   SCROLL INDICATOR
+========================================== */
 
-.scroll-indicator {
-  position: absolute;
-  bottom: 35px;
-  left: 50%;
-  transform: translateX(-50%);
+.scroll-indicator{
 
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
+    position:absolute;
 
-  color: white;
-  text-decoration: none;
+    bottom:35px;
 
-  opacity: .85;
-  font-size: 15px;
-  letter-spacing: 1px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:10px;
+
+    color:var(--text);
+
+    font-size:15px;
+
+    letter-spacing:1px;
+
+    opacity:.85;
+
 }
-
-.scroll-indicator svg {
-  font-size: 22px;
-}
-
-/* ===========================
+/* ==========================================
    ANIMATIONS
-=========================== */
+========================================== */
 
-@keyframes pulseGlow {
+@keyframes gradientFlow{
 
-  0%{
-      transform:scale(.9);
-      opacity:.45;
-  }
+    from{
+        background-position:0%;
+    }
 
-  50%{
-      transform:scale(1.08);
-      opacity:.75;
-  }
-
-  100%{
-      transform:scale(.9);
-      opacity:.45;
-  }
+    to{
+        background-position:300%;
+    }
 
 }
 
-/* ===========================
-   RESPONSIVE
-=========================== */
+@keyframes pulseGlow{
 
-@media (max-width:1100px){
+    0%{
+        transform:scale(.9);
+        opacity:.45;
+    }
+
+    50%{
+        transform:scale(1.08);
+        opacity:.75;
+    }
+
+    100%{
+        transform:scale(.9);
+        opacity:.45;
+    }
+
+}
+
+/* ==========================================
+   LIGHT MODE IMPROVEMENTS
+========================================== */
+
+[data-theme="light"] .hero-container{
+
+    background:rgba(255,255,255,.78);
+
+}
+
+[data-theme="light"] .hero-circle{
+
+    opacity:.18;
+
+}
+
+[data-theme="light"] .avatar-glow{
+
+    opacity:.45;
+
+}
+
+[data-theme="light"] .mouse-glow{
+
+    opacity:.30;
+
+}
+
+[data-theme="light"] .buttons a:first-child{
+
+    color:#fff;
+
+}
+
+[data-theme="light"] .floating-icon{
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+[data-theme="light"] .hero-stats div{
+
+    box-shadow:0 8px 20px rgba(15,23,42,.05);
+
+}
+
+[data-theme="light"] .tech-stack span:hover{
+
+    color:#fff;
+
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:1100px){
 
 .hero-container{
 
@@ -634,7 +819,7 @@ justify-content:center;
 
 }
 
-@media (max-width:768px){
+@media(max-width:768px){
 
 .hero{
 
@@ -724,7 +909,7 @@ font-size:16px;
 
 }
 
-@media (max-width:480px){
+@media(max-width:480px){
 
 .hero-avatar{
 
@@ -772,9 +957,9 @@ flex-direction:column;
 
 .buttons a{
 
-justify-content:center;
-
 width:100%;
+
+justify-content:center;
 
 }
 

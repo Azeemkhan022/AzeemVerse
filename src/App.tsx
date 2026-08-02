@@ -8,7 +8,7 @@ import LoadingScreen from "./components/loading/LoadingScreen";
 import BackToTop from "./components/ui/BackToTop";
 import UniverseScene from "./scenes/UniverseScene";
 import ScrollProgress from "./components/ui/ScrollProgress";
-
+import Certificates from "./components/certificates/Certificates";
 import Hero from "./components/hero/Hero";
 import About from "./components/about/About";
 import Skills from "./components/skills/Skills";
@@ -44,6 +44,7 @@ export default function App() {
         <Skills />
         <Projects />
         <Timeline />
+        <Certificates />
         <Contact />
         <Footer />
       </main>

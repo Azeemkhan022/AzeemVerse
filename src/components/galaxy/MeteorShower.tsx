@@ -2,28 +2,30 @@ import { useFrame } from "@react-three/fiber";
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
-type MeteorData = {
+type Meteor = {
   speed: number;
 };
 
 export default function MeteorShower() {
   const group = useRef<THREE.Group>(null!);
-  const meteorData = useRef<MeteorData[]>([]);
+  const meteors = useRef<Meteor[]>([]);
 
   useEffect(() => {
     if (!group.current) return;
 
-    meteorData.current = [];
+    meteors.current = [];
 
     group.current.children.forEach((meteor) => {
       meteor.position.set(
-        (Math.random() - 0.5) * 80,
-        (Math.random() - 0.5) * 40,
-        -Math.random() * 50
+        (Math.random() - 0.5) * 250,
+        (Math.random() - 0.5) * 120,
+        -Math.random() * 250
       );
 
-      meteorData.current.push({
-        speed: 0.05 + Math.random() * 0.08,
+      meteor.rotation.z = Math.PI / 4;
+
+      meteors.current.push({
+        speed: 0.3 + Math.random() * 0.5,
       });
     });
   }, []);
@@ -31,25 +33,40 @@ export default function MeteorShower() {
   useFrame(() => {
     if (!group.current) return;
 
-    group.current.children.forEach((meteor, index) => {
-      const speed = meteorData.current[index]?.speed ?? 0.05;
+    group.current.children.forEach((meteor, i) => {
+      const speed = meteors.current[i].speed;
 
       meteor.position.x -= speed;
-      meteor.position.y -= speed * 0.3;
+      meteor.position.y -= speed * 0.45;
 
-      if (meteor.position.x < -40) {
-        meteor.position.x = 40;
-        meteor.position.y = (Math.random() - 0.5) * 40;
+      if (
+        meteor.position.x < -130 ||
+        meteor.position.y < -80
+      ) {
+        meteor.position.set(
+          130,
+          (Math.random() - 0.5) * 120,
+          -Math.random() * 250
+        );
+
+        meteors.current[i].speed =
+          0.3 + Math.random() * 0.5;
       }
     });
   });
 
   return (
     <group ref={group}>
-      {Array.from({ length: 25 }).map((_, i) => (
+      {Array.from({ length: 40 }).map((_, i) => (
         <mesh key={i}>
-          <sphereGeometry args={[0.03, 8, 8]} />
-          <meshBasicMaterial color="white" />
+          <capsuleGeometry
+            args={[0.03, 1.5, 4, 8]}
+          />
+
+          <meshBasicMaterial
+            color="#ffffff"
+            toneMapped={false}
+          />
         </mesh>
       ))}
     </group>

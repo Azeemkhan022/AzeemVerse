@@ -1,34 +1,57 @@
 import { Sphere } from "@react-three/drei";
+import { useTheme } from "../../context/ThemeContext";
 
 export default function Nebula() {
+  const { theme } = useTheme();
+
   return (
     <>
       {/* Purple Nebula */}
-      <Sphere args={[18, 64, 64]} position={[-8, 4, -25]}>
+      <Sphere args={[120, 64, 64]} position={[-40, 25, -180]}>
         <meshBasicMaterial
-          color="#6d28d9"
+          color={theme === "dark" ? "#7c3aed" : "#8b5cf6"}
           transparent
-          opacity={0.05}
+          opacity={theme === "dark" ? 0.09 : 0.05}
           depthWrite={false}
         />
       </Sphere>
 
       {/* Blue Nebula */}
-      <Sphere args={[14, 64, 64]} position={[10, -3, -22]}>
+      <Sphere args={[100, 64, 64]} position={[55, -20, -170]}>
         <meshBasicMaterial
-          color="#2563eb"
+          color={theme === "dark" ? "#2563eb" : "#60a5fa"}
           transparent
-          opacity={0.04}
+          opacity={theme === "dark" ? 0.08 : 0.05}
           depthWrite={false}
         />
       </Sphere>
 
       {/* Pink Nebula */}
-      <Sphere args={[10, 64, 64]} position={[0, 8, -20]}>
+      <Sphere args={[85, 64, 64]} position={[0, 45, -160]}>
         <meshBasicMaterial
-          color="#ec4899"
+          color={theme === "dark" ? "#ec4899" : "#f472b6"}
           transparent
-          opacity={0.03}
+          opacity={theme === "dark" ? 0.06 : 0.04}
+          depthWrite={false}
+        />
+      </Sphere>
+
+      {/* Cyan Nebula */}
+      <Sphere args={[90, 64, 64]} position={[-70, -35, -150]}>
+        <meshBasicMaterial
+          color={theme === "dark" ? "#06b6d4" : "#22d3ee"}
+          transparent
+          opacity={theme === "dark" ? 0.05 : 0.03}
+          depthWrite={false}
+        />
+      </Sphere>
+
+      {/* Violet Nebula */}
+      <Sphere args={[110, 64, 64]} position={[80, 35, -220]}>
+        <meshBasicMaterial
+          color="#9333ea"
+          transparent
+          opacity={0.05}
           depthWrite={false}
         />
       </Sphere>

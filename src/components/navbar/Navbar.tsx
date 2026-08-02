@@ -15,6 +15,7 @@ const navLinks = [
   { name: "Home", id: "hero" },
   { name: "About", id: "about" },
   { name: "Skills", id: "skills" },
+  { name: "Certificates", id: "certificates" },
   { name: "Projects", id: "projects" },
   { name: "Journey", id: "timeline" },
   { name: "Contact", id: "contact" },
